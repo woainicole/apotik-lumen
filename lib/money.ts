@@ -16,6 +16,10 @@ export function formatNumber(value: number | null | undefined): string {
     .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
+export function getPublicSalePrice(salePrice: number, _costPrice: number | null | undefined): number {
+  return salePrice;
+}
+
 export function parseRupiah(input: string): number {
   const cleaned = input.replace(/[^\d-]/g, "");
   const n = Number.parseInt(cleaned, 10);

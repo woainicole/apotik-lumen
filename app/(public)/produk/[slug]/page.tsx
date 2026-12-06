@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/primitives";
 import { ProductPlaceholder } from "@/components/domain/ProductPlaceholder";
 import { BuyBox } from "@/components/domain/BuyBox";
 import { ProductCard } from "@/components/domain/ProductCard";
-import { formatRupiah } from "@/lib/money";
+import { formatRupiah, getPublicSalePrice } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +36,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const { user } = await getSession();
   const stockMap = await getStockMap([product.id as string]);
   const stock = stockMap[product.id as string] ?? 0;
+  const publicSalePrice = getPublicSalePrice(product.price as number, product.cost_price as number | null);
   const supabase = await createClient();
 
   const { data: images } = await supabase
@@ -106,10 +107,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
 
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="display-sm text-3xl">{formatRupiah(product.price as number)}</span>
-            {product.cost_price ? (
-              <span className="text-sm text-nav-muted line-through">{formatRupiah(product.cost_price as number)}</span>
-            ) : null}
+            <span className="display-sm text-3xl">{formatRupiah(publicSalePrice)}</span>
           </div>
 
           <p className="mt-5 text-[15px] leading-relaxed text-ink/80">{product.description}</p>

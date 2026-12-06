@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatNumber, formatRupiah, parseRupiah } from "../lib/money";
+import { formatNumber, formatRupiah, getPublicSalePrice, parseRupiah } from "../lib/money";
 
 describe("formatRupiah", () => {
   it("formats integer rupiah with dot separators", () => {
@@ -25,5 +25,12 @@ describe("parseRupiah", () => {
   it("strips non-digit characters", () => {
     expect(parseRupiah("Rp 25.000")).toBe(25000);
     expect(parseRupiah("abc")).toBe(0);
+  });
+});
+
+describe("getPublicSalePrice", () => {
+  it("always uses the selling price and ignores the cost price", () => {
+    expect(getPublicSalePrice(12000, 7800)).toBe(12000);
+    expect(getPublicSalePrice(7800, 12000)).toBe(7800);
   });
 });
